@@ -29,6 +29,7 @@
 
         <section id="resumen">
             <h2>Resumen</h2>
+            <img src="https://imageplaceholder.net/200" width="200" height="200" alt="">
             <p>Soy estudiante de Ingeniería en Ciencias Computacionales en la ESPOL, con interés en el desarrollo de
                 software, la automatización y las tecnologías de código abierto. Me apasiona el software libre y la
                 búsqueda de soluciones simples y eficientes. Fuera del ámbito académico, disfruto de la música y el cine
@@ -146,20 +147,94 @@
 
         <section id="contacto">
             <h2>Contáctame</h2>
-            <form action="" method="post">
-                <label for="nombre">Nombre:</label><br>
-                <input type="text" id="nombre" name="nombre" required><br><br>
+            <form action="/enviar" method="post" novalidate>
+                <!-- Campo de texto en una sola línea -->
+                <div>
+                    <label for="nombre">Nombre completo</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+                </div>
 
-                <label for="email">Correo electrónico:</label><br>
-                <input type="email" id="email" name="email" required><br><br>
+                <!-- selección única -->
+                <div>
+                    <label for="asunto">Asunto</label>
+                    <select id="asunto" name="asunto" required>
+                        <option value="">— Seleccione —</option>
+                        <option value="colaboracion">Colaboración</option>
+                        <option value="contratacion">Contratación</option>
+                        <option value="consulta">Consulta</option>
+                    </select>
+                </div>
 
-                <label for="mensaje">Mensaje:</label><br>
-                <textarea id="mensaje" name="mensaje" rows="4" required></textarea><br><br>
+                <!-- Conjunto de opciones de selección única (radio buttons) -->
+                <fieldset>
+                    <legend>¿Cómo nos conoció?</legend>
+                    <div>
+                        <input id="fuente_web" name="fuente" type="radio" value="web" required>
+                        <label for="fuente_web">Sitio web / Portafolio</label>
+                    </div>
+                    <div>
+                        <input id="fuente_linkedin" name="fuente" type="radio" value="linkedin">
+                        <label for="fuente_linkedin">LinkedIn</label>
+                    </div>
+                    <div>
+                        <input id="fuente_referencia" name="fuente" type="radio" value="referencia">
+                        <label for="fuente_referencia">Referencia</label>
+                    </div>
+                </fieldset>
 
-                <input type="submit" value="Enviar">
-                <input type="reset" value="Borrar">
+                <!-- Vector de valores de selección múltiple -->
+                <div>
+                    <label for="intereses">Áreas de interés (selección múltiple)</label>
+                    <select id="intereses" name="intereses[]" multiple size="4" aria-describedby="intereses-help">
+                        <option value="desarrollo">Desarrollo web</option>
+                        <option value="ux">UX / IHC</option>
+                        <option value="bd">Bases de datos</option>
+                        <option value="ia">IA / IAG</option>
+                    </select>
+                    <small id="intereses-help">Mantén presionada la tecla Ctrl (o Cmd) para seleccionar varias
+                        opciones.</small>
+                </div>
+
+                <!-- Área de texto -->
+                <div>
+                    <label for="mensaje">Mensaje:</label>
+                </div>
+                <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje aquí..."
+                    required></textarea>
+
+
+                <!-- Botón enviar -->
+                <div>
+                    <button type="submit">Enviar mensaje</button>
+                </div>
             </form>
+
+            <p>Si quieres reunirte presencialmente, podemos vernos en FIEC.</p>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.023665904038!2d-79.97046408897943!3d-2.144620637158591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x902d7303bb0133cd%3A0x66c18bd9810f31cb!2sFacultad%20de%20Ingenier%C3%ADa%20en%20Electricidad%20y%20Computaci%C3%B3n%20FIEC%20-%20ESPOL!5e0!3m2!1ses-419!2sec!4v1760844397649!5m2!1ses-419!2sec"
+                width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+
         </section>
+
+        <section id="videos">
+            <h2>Videos favoritos</h2>
+            <p>Aquí comparto algunos de mis videos favoritos que me inspiran y reflejan mis intereses personales y
+                profesionales.</p>
+            <iframe width="400" height="225" src="https://www.youtube.com/embed/BxV14h0kFs0?si=7PZLtGZB3VX9hI-u"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="400" height="255" src="https://www.youtube.com/embed/_WHRWLnVm_M?si=jACn4WXf0E9ISPuf"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="400" height="255" src="https://www.youtube.com/embed/qP07oyFTRXc?si=xZmqxn6jOP_FfJZ3"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </section>
+
 
 
         <footer>
